@@ -2,7 +2,7 @@
 ## SQL
 ![SQL Схема](https://lh3.googleusercontent.com/fife/AAWUweWbPPVZv3d1BM1tCaHOdxBQcQ7HfelN69PlMW2YuTGkZ67w7pY28-swM6AtG0Cxs55BLqxyq-NM4EXFNjnpqEuoEVdc6_edarGAS840BFzDklG7--PivqJkWzrK_iPrJF6ChfM9aJ2a2CFGZfBOjaM0pZ_L1VeY3ctsqMGCoHuGBb2miV_SVFE_JhfbrTWQsKK9CmWcyguN9tsfTT_RK3Of3oquqTXibhdDus9-FiUts0QN0984EM-5l8hPGZH2Mb1CQaECBScKaLDtVGnXqv3tzw4nyiyBZPZ0udtGw5lpY3PogKAhlr5Hzb5JU0AfjzuxuXI-VCd_uoR-HRpfmFjc7kHquGDK35wjM-R1HgnVrnX4PX9U6jINKcJWzzNrms6Z5Y4tAMtukPn7xPE2sw27-Fj9oBGfdFTgvdM1mdxXQRktK3hMptn9fs4wcEMv-G1-7qJiEXo23WdN1klDioo0pZxZboemTZDSsxd1adkYFwUiDrQEFFo04xfJRDdY5JF_IciJcHFQgT4WBt5wepLL8waaaG-oWdo_v2hs6lrkZd9fDO3dgMlWRNSG2b9-5k0AcqFeGJ_lvs60IhyjN0RtNcIqDraW-jAQ9nGNZ4tdjQHJtGGPR3KIHkEeTAo1b3dzHkzw_M8FCJVJGFOsu0_URmjDchs5CZc3w9nbqKr9iKUpiXQjcFRPk0A_HCayhRpF8_dmyNZdXPUgPeaHaDsWbLbYK3CSsc0=w3584-h2082-ft)
 ## NOSQL
-```
+``` json
 {
     "_id": "<ObjectId>",
     "name": "Сибирская",
@@ -149,7 +149,7 @@ Characteristic:
 # Запросы
 ## Добавление породы
 ### MongoDB
-```
+``` json
 breed = {
         "name": "Сибирская",
         "origin": "Россия, Сибирь",
@@ -190,17 +190,33 @@ VALUES("Сибирская", "Россия, Сибирь", 5, 5, 10, 10, 20, 2, 
 
 ## Получение всех пород
 ### MongoDB
-```
+``` js
 db.breeds.find()
 ```
+### SQL
+``` sql
+SELECT * FROM 
+breed INNER JOIN characteristic
+ON breed.characteristic_id = characteristic.id
+```
+
 ## Поиск по id
 ### MongoDB
-```
+``` js
 db.breeds.find({_id: ObjectId("6176bc9dcf931294d4ee22af")})
 ```
+
+### SQL
+``` sql
+SELECT * FROM 
+breed INNER JOIN characteristic
+ON breed.characteristic_id = characteristic.id
+WHERE breed.id = 2
+```
+
 ## Поиск по фильтру
 ### MongoDB
-```
+``` js
 db.breeds.find({
      "averageLifespan": {"$gte": 3, "$lte": 7},
      "length.from": 10,
@@ -211,5 +227,17 @@ db.breeds.find({
      // ...
 })
 ```
+### SQL
+
+``` sql
+SELECT * FROM 
+breed INNER JOIN characteristic
+ON breed.characteristic_id = characteristic.id
+WHERE characteristic.avgLifespan > 3 AND 
+    characteristic.avgLifespan < 7 AND 
+    characteristic.length_from > 10 AND 
+    characteristic.length_to < 30
+```
+
 # Сравнение MongoDB и SQL
 SQL требует меньше памяти: `1381N` против `1598N` у MongoDB. Написание SQL запросов занимает больше времени. Время доступа к данным является преимуществом MongoDB, потому что в SQL данные хранятся в 2 таблицах, а в MongoDB 1 коллекция (вложенные документы, данные не в нормальной форме).
