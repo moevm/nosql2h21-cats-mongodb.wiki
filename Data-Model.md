@@ -149,7 +149,7 @@ Characteristic:
 # Запросы
 ## Добавление породы
 ### MongoDB
-``` json
+``` js
 breed = {
         "name": "Сибирская",
         "origin": "Россия, Сибирь",
