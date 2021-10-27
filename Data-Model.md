@@ -178,6 +178,16 @@ breed = {
 
 db.breeds.insertOne(breed)
 ```
+
+### SQL
+``` sql
+INSERT INTO characteristic(gentleness, immunity, playfulness, molt, care, intelligence, childFriendliness, petFriendliness)
+VALUES (1, 2, 3, 4, 5, 6, 7, 8);
+
+INSERT INTO breed(name, origin, avgLifespan, length_from, length_to, weight_from, weight_to, characteristic_id, description, image)
+VALUES("Сибирская", "Россия, Сибирь", 5, 5, 10, 10, 20, 2, "Очень крутая порода", "https://www.google.com/");
+```
+
 ## Получение всех пород
 ### MongoDB
 ```
