@@ -1,6 +1,6 @@
 # Схема БД
 ## SQL
-![SQL Схема](hhttps://docs.google.com/uc?id=1GxOSpJQl_C5z5xihlDLa9vsk9lnbjXPr-jg)
+![SQL Схема](https://docs.google.com/uc?id=1GxOSpJQl_C5z5xihlDLa9vsk9lnbjXPr)
 ## NOSQL
 ``` json
 {
