@@ -47,7 +47,6 @@
    - `weight_to`: tinyint - максимальный вес особей
    - `characteristic_id`: bigint - уникальный идентификатор характеристик породы
    - `description`: text - описание породы
-   - `image`: text - ссылка на фото с изображением породы
 2. `Characteristic` - сущность характеристик породы. Включает в себя следующие атрибуты:
    - `id`: bigint - уникальный идентификатор характеристик
    - `gentleness`: tinyint - ласковость
@@ -58,6 +57,9 @@
    - `intelligence`: tinyint - интеллект
    - `childFriendliness`: tinyint - дружелюбность с детьми
    - `petFriendliness`: tinyint - дружелюбность с другими питомцами
+3. `Image` - сущность картинок. Включает в себя:
+   - `breed_id` - идентификатор сущность породы, к которой принадлежит данная картинка
+   - `image_url` - ссылка на картинку
 ## NOSQL (MongoDB)
 Каждая порода является отдельным документом. Идентификатор документа - идентификатор породы `_id`.\
 Документ имеет следующие свойства:
@@ -69,6 +71,7 @@
    - `length` - объект со свойствами `from`, `to`
    - `weight` - объект со свойствами `from`, `to`
    - `characteristics` - объект со свойствами `gentleness`, `immunity`, `playfulness`, `molt`, `care`, `intelligence`, `childFriendliness`, `petFriendliness`
+   - `images` - объект со ссылками на картинки
 # Оценка объема информации
 ## MongoDB, чистый объем
    - `name` - 30b
@@ -78,9 +81,9 @@
    - `weight` - 8b (`from` - 4b, `to` - 4b)	
    - `characteristics` - 32b (8 * 4b)
    - `description` - 1000b
-   - `image` - 255b
+   - `images` - 765 (3 * 255b) (в среднем харится 3 картинки)
 
-Чистый объем равен `N * (30b + 60b + ... + 255b)`, то есть `1397N` байт, где `N` - количество пород.
+Чистый объем равен `N * (30b + 60b + ... + 765b)`, то есть `1907N` байт, где `N` - количество пород.
 ## MongoDB, фактический объем
    - `_id` - 15b
    - `name` - 34b
@@ -90,11 +93,11 @@
    - `weight` - 20b (`from` - 8b, `to` - 6b)	
    - `characteristics` - 160b (`gentleness` - 14b, `immunity` - 12b, `playfulness` - 15b, `molt` - 8b, `care` - 8b, `intelligence` - 15b, `childFriendliness` - 21b, `petFriendliness` - 19b)
    - `description` - 1011b
-   - `image` - 260b
+   - `images` - 770b
 
-Фактический объем равен `N * (15b + 34b + ... + 260b)`, то есть `1598N` байт, где `N` - количество пород.
+Фактический объем равен `N * (15b + 34b + ... + 770b)`, то есть `2108N` байт, где `N` - количество пород.
 ## MongoDB, избыточность
-Избыточность модели данных равна `1598N / 1397N`.
+Избыточность модели данных равна `2108N / 1907N`.
 ## SQL, чистый объем
 Breed:
    - `name` - 30b
@@ -105,7 +108,6 @@ Breed:
    - `weight_from` - 1b
    - `weight_to` - 1b
    - `description` - 1000b
-   - `image` - 255b
 
 Characteristic:
    - `gentleness` - 1b
@@ -117,7 +119,10 @@ Characteristic:
    - `childFriendliness` - 1b
    - `petFriendliness` - 1b
 
-Чистый объем равен `N * (size(Breed) + size(Characteristic))`, то есть `1357N` байт, где `N` - количество пород.
+Image:
+   - `image_url` - 255b 
+
+Чистый объем равен `N * (size(Breed) + size(Characteristic) + 3 * size(image))`, то есть `1867N` байт, где `N` - количество пород.
 ## SQL, фактический объем
 Breed:
    - `id` - 8b
@@ -130,7 +135,6 @@ Breed:
    - `weight_to` - 1b
    - `characteristic_id` - 8b
    - `description` - 1000b
-   - `image` - 255b
 
 Characteristic:
    - `id` - 8b
@@ -143,9 +147,13 @@ Characteristic:
    - `childFriendliness` - 1b
    - `petFriendliness` - 1b
 
-Фактический объем равен `N * (size(Breed) + size(Characteristic))`, то есть `1381N` байт, где `N` - количество пород.
+Image:
+   - `breed_id` - 8b
+   - `image_url` - 255b
+
+Фактический объем равен `N * (size(Breed) + size(Characteristic) + 3 * size(image))`, то есть `1381N` байт, где `N` - количество пород.
 ## SQL, избыточность
-Избыточность модели данных равна `1381N / 1357N`.
+Избыточность модели данных равна `1915N / 1867N`.
 ## Запрос на поиск породы по id
 Для MongoDB - `O(B)`.\
 Для SQL - `O(B * C)`, где `B` - таблица пород, `C` - таблица характеристик.
