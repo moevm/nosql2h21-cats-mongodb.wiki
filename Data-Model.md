@@ -1,6 +1,6 @@
 # Схема БД
 ## SQL
-![SQL Схема](https://lh3.googleusercontent.com/fife/AAWUweWbPPVZv3d1BM1tCaHOdxBQcQ7HfelN69PlMW2YuTGkZ67w7pY28-swM6AtG0Cxs55BLqxyq-NM4EXFNjnpqEuoEVdc6_edarGAS840BFzDklG7--PivqJkWzrK_iPrJF6ChfM9aJ2a2CFGZfBOjaM0pZ_L1VeY3ctsqMGCoHuGBb2miV_SVFE_JhfbrTWQsKK9CmWcyguN9tsfTT_RK3Of3oquqTXibhdDus9-FiUts0QN0984EM-5l8hPGZH2Mb1CQaECBScKaLDtVGnXqv3tzw4nyiyBZPZ0udtGw5lpY3PogKAhlr5Hzb5JU0AfjzuxuXI-VCd_uoR-HRpfmFjc7kHquGDK35wjM-R1HgnVrnX4PX9U6jINKcJWzzNrms6Z5Y4tAMtukPn7xPE2sw27-Fj9oBGfdFTgvdM1mdxXQRktK3hMptn9fs4wcEMv-G1-7qJiEXo23WdN1klDioo0pZxZboemTZDSsxd1adkYFwUiDrQEFFo04xfJRDdY5JF_IciJcHFQgT4WBt5wepLL8waaaG-oWdo_v2hs6lrkZd9fDO3dgMlWRNSG2b9-5k0AcqFeGJ_lvs60IhyjN0RtNcIqDraW-jAQ9nGNZ4tdjQHJtGGPR3KIHkEeTAo1b3dzHkzw_M8FCJVJGFOsu0_URmjDchs5CZc3w9nbqKr9iKUpiXQjcFRPk0A_HCayhRpF8_dmyNZdXPUgPeaHaDsWbLbYK3CSsc0=w3584-h2082-ft)
+![SQL Схема](hhttps://docs.google.com/uc?id=1GxOSpJQl_C5z5xihlDLa9vsk9lnbjXPr)
 ## NOSQL
 ``` json
 {
@@ -27,7 +27,8 @@
         "petFriendliness": 7
     },
     "description": "Очень крутая порода",
-    "image": "https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.proplan.ru%2Fcat%2Farticle%2Fsibirskaya-koshka%2F&psig=AOvVaw2LsjAvG9dsdK9mtZ31eQjk&ust=1635078597624000&source=images&cd=vfe&ved=0CAsQjRxqFwoTCPjUu8zE4PMCFQAAAAAdAAAAABAD"
+    "image": [
+"https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.proplan.ru%2Fcat%2Farticle%2Fsibirskaya-koshka%2F&psig=AOvVaw2LsjAvG9dsdK9mtZ31eQjk&ust=1635078597624000&source=images&cd=vfe&ved=0CAsQjRxqFwoTCPjUu8zE4PMCFQAAAAAdAAAAABAD"
 }
 ```
 
