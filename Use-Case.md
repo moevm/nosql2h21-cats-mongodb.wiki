@@ -1,5 +1,5 @@
 # Макет пользовательского интерфейса:
-![Макет приложения](https://docs.google.com/uc?id=1U0uTmq9DoTc1JLBkks5oFYuXj6Wp5-jg)
+![Макет приложения](https://lh3.google.com/u/0/d/1gyovCaJyL931AEv8BNjcWVKkS_Hcsq-W=w3584-h2082-iv1)
 ### Ссылка на шаблон в figma:
 https://www.figma.com/file/o9J4v6CVhFenpfvJRrT2q9/Cat-s-App?node-id=0%3A1
 
