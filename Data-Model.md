@@ -238,6 +238,7 @@ db.breeds.find({
      // ...
 })
 ```
+
 ### SQL
 
 ``` sql
@@ -248,6 +249,24 @@ WHERE characteristic.avgLifespan > 3 AND
     characteristic.avgLifespan < 7 AND 
     characteristic.length_from > 10 AND 
     characteristic.length_to < 30
+```
+
+## Поиск попадания в промежуток
+### MongoDB
+
+``` js
+w = 18
+db.breeds.find({'$and': [{'weight.from': {'$lte': w}},{'weight.to': {'$gte':w}}]})
+```
+
+### SQL
+
+``` sql
+SELECT * FROM 
+breed INNER JOIN characteristic
+ON breed.characteristic_id = characteristic.id
+WHERE characteristic.weight_from <= 18 AND 
+      characteristic.weight_to >= 18
 ```
 
 # Сравнение MongoDB и SQL
