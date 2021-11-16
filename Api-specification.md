@@ -31,7 +31,7 @@ body:
 }
 ```
 
-get /api/v1/breed - возвращает все породы хранящиеся в бд, подходит и для экспорта из дб
+get /api/v1/breed - возвращает все породы хранящиеся в бд, подходит и для импорта из дб
 
 get /api/v1/breed?name=<breed name>&origin=<origin name>&averageLifespanFrom=<int val>&averageLifespanTo<int val> - поиск с фильтрацией 
 
