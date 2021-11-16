@@ -35,4 +35,4 @@ get /api/v1/breed - возвращает все породы хранящиес�
 
 get /api/v1/breed?name=<breed name>&origin=<origin name>&averageLifespanFrom=<int val>&averageLifespanTo<int val> - поиск с фильтрацией 
 
-post /api/v1/breeds - отправить тело в виде массива json объектов
+post /api/v1/breeds - отправить тело(новая бд) в виде массива json объектов
